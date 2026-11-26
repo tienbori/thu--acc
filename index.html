@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>THUÊ ACC 99 NĂM GIÁ RẺ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Chakra+Petch:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}
+
+/* Layout: header dính, banner, hàng hỗ trợ, chọn game, lưới nhóm acc theo từng game, thanh điều hướng đáy trên điện thoại */
+:root{
+  --bg:#f1f2fa; --surface:#fff; --fg:#191a33; --muted:#5d607e; --line:#d9dbec;
+  --accent:#4b3fd6; --on-accent:#fff; --red:#d92525; --red-soft:#ffe3e3; --red-ink:#b01818; --sky:#d5ecfb; --flake:#8cc4ee; --tag-bg:#e8f0ff; --tag-ink:#1c4fc4; --price-bg:#fff6ee; --gold:#ffb627; --on-gold:#241800;
+  --display:'Chakra Petch',system-ui,sans-serif; --body:'Be Vietnam Pro',system-ui,sans-serif;
+}
+:root[data-theme="dark"]{--bg:#101126; --surface:#1a1c38; --fg:#eceefd; --muted:#a2a6c8; --line:#2e3158; --accent:#8f86ff; --on-accent:#10102a; --red-soft:#46202c; --red-ink:#ffaaaa; --sky:#17203d; --flake:#ffffff; --tag-bg:#1e2d58; --tag-ink:#a9c4ff; --price-bg:#2c2029; color-scheme:dark}
+:root{--sky-bg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='f' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .009' numOctaves='5' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 3.4 0 0 0 -1.55'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23f)' opacity='1'/%3E%3C/svg%3E"),linear-gradient(#3f9be8,#8fcaf5 55%,#dff1fd)}
+:root[data-theme="dark"]{--sky-bg:radial-gradient(circle at 8% 12%,#fff 0 1.3px,transparent 2.2px),radial-gradient(circle at 22% 34%,#fff 0 1.3px,transparent 2.2px),radial-gradient(circle at 37% 8%,#fff 0 1.3px,transparent 2.2px),radial-gradient(circle at 52% 26%,#fff 0 1.3px,transparent 2.2px),radial-gradient(circle at 68% 14%,#fff 0 1.3px,transparent 2.2px),radial-gradient(circle at 83% 38%,#fff 0 1.3px,transparent 2.2px),radial-gradient(circle at 93% 9%,#fff 0 1.3px,transparent 2.2px),radial-gradient(circle at 14% 62%,#fff 0 1.3px,transparent 2.2px),radial-gradient(circle at 44% 55%,#fff 0 1.3px,transparent 2.2px),radial-gradient(circle at 76% 68%,#fff 0 1.3px,transparent 2.2px),radial-gradient(circle at 61% 86%,#fff 0 1.3px,transparent 2.2px),radial-gradient(circle at 29% 81%,#fff 0 1.3px,transparent 2.2px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='f' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .009' numOctaves='5' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 3.4 0 0 0 -1.55'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23f)' opacity='.12'/%3E%3C/svg%3E"),linear-gradient(#070b25,#142257 60%,#2b3f7e)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--sky-bg)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--body)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.2;margin:0;text-wrap:balance}
+button,a,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.demo{background:var(--gold);color:var(--on-gold);font-size:12.5px;font-weight:500;text-align:center;padding-block:5px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--surface);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:12;background:var(--bg)}
+.bar{display:flex;align-items:center;gap:12px;padding-block:10px}
+.logo{display:flex;align-items:center;gap:8px;font:700 21px var(--display);text-decoration:none;margin-right:auto;min-width:0}
+.logo span{min-width:0;line-height:1.2;text-wrap:balance}
+.logo i img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.logo i{overflow:hidden;flex:none;width:30px;height:30px;border-radius:8px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-style:normal;font-size:16px}
+nav.top{display:flex;gap:18px;font-size:14px;font-weight:500}
+nav.top a{text-decoration:none}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 13px;font-size:14px;font-weight:500;white-space:nowrap}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.poster{display:block;position:relative;overflow:hidden;max-width:800px;margin:18px auto 0;border-radius:16px;border:3px solid var(--gold);background:#140d0a;text-decoration:none;animation:glow 2.4s ease-in-out infinite}
+.poster img{display:block;width:100%;height:auto;animation:zoom 9s ease-in-out infinite alternate}
+.poster::after{content:"";position:absolute;top:0;bottom:0;width:28%;left:-45%;background:linear-gradient(90deg,transparent,#ffffff59,transparent);transform:skewX(-20deg);animation:sweep 3.6s ease-in-out infinite;pointer-events:none}
+.title{position:absolute;inset:auto 0 0;z-index:1;display:grid;justify-items:center;gap:2px;padding:36px 8px 10px;background:linear-gradient(transparent,#000000e0 55%);font:700 clamp(21px,6.4vw,52px)/1.25 var(--display)}
+.title span{background:linear-gradient(90deg,#fff,#ffd45c,#ff7a2f,#ffd45c,#fff) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 3s linear infinite;filter:drop-shadow(0 2px 3px #000)}
+.title b{background:#e02d1b;color:#fff;border:2px solid #ffd45c;border-radius:8px;padding:0 16px;animation:beat 1.4s ease-in-out infinite}
+.snow i{position:absolute;top:-8%;color:#fff;font-style:normal;pointer-events:none;animation:fall linear infinite}
+.snow{position:absolute;inset:0;pointer-events:none}
+.card{transition:transform .2s,box-shadow .2s;animation:rise .6s ease-out}
+.card:hover,.card:focus-within{transform:translateY(-6px);box-shadow:0 8px 24px #ff7a2f66}
+.card a.btn{margin:10px;text-decoration:none;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 4px #ffb62766}50%{box-shadow:0 0 22px #ffb627cc}}
+@keyframes zoom{to{transform:scale(1.06)}}
+@keyframes sweep{0%{left:-45%}65%,100%{left:130%}}
+@keyframes flow{to{background-position:-200% 0}}
+@keyframes beat{50%{transform:scale(1.09) rotate(-2deg)}}
+@keyframes fall{to{top:105%;transform:translateX(30px) rotate(360deg)}}
+@keyframes rise{from{transform:translateY(18px)}}
+.support{display:grid;gap:10px;margin-top:12px}
+.support button,.pay button{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left}
+.support b,.pay b{display:block;font-family:var(--display);font-size:16px}
+.support span,.pay span{display:block;color:var(--muted);font-size:12.5px}
+.ask{margin-top:30px;text-align:center}
+.ask h2{font-size:23px}
+.ask input{width:100%;max-width:420px;margin-top:12px;padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface)}
+.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+section.game{margin-top:34px;scroll-margin-top:80px}
+section.game>div.head{display:flex;justify-content:space-between;align-items:end;gap:10px;border-bottom:2px solid var(--fg);padding-bottom:6px;margin-bottom:14px}
+.head h2{font-size:22px;text-transform:uppercase}
+.head button{font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;text-align:center}
+.card svg{width:100%;height:auto;display:block;aspect-ratio:16/9}
+.card h3{font-size:15.5px;padding:10px 10px 2px;text-transform:uppercase;flex:1}
+.card p{margin:0;color:var(--muted);font-size:12.5px}
+.card button{margin:10px}
+.empty{color:var(--muted);text-align:center;margin-top:30px}
+footer{position:relative;overflow:hidden;margin-top:44px;background:#1b1b1d;color:#fff}
+footer .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:28px 16px;align-items:center;justify-items:center;padding-block:28px 34px;text-align:center}
+.fname{font:700 clamp(19px,4vw,30px)/1.2 var(--display);color:#fff;text-shadow:0 3px 0 #a31515}
+.fname em{font-style:normal;color:#ffc933}
+.fname small{display:block;color:#ffc933;font-size:1em}
+footer h2{font-size:clamp(17px,3.5vw,22px)}
+.fphone{grid-column:1/-1;border:1px solid #aeb4c0;border-radius:5px;padding:6px 18px;font-weight:700;text-decoration:none;color:#fff;font-variant-numeric:tabular-nums}
+.bottom{display:none}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--fg);width:min(520px,calc(100% - 32px));padding:18px}
+#notice{text-align:center;font-weight:700}
+#notice[open]{animation:rise .35s ease-out}
+.nx{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:10px;background:#1f4fe0;color:#fff;font-weight:700}
+.nhead{padding:2px 40px 12px;color:var(--muted)}
+.nbig{display:block;font-size:22px}
+#notice p{margin:6px 0 20px}
+.ncta{display:block;font-size:clamp(22px,6.5vw,30px);line-height:1.4;text-decoration:underline;text-underline-offset:5px;margin-bottom:20px}
+.nok{border:0;border-radius:8px;background:#6a5be0;color:#fff;font-weight:700;padding:10px 24px}
+dialog::backdrop{background:#080818b3}
+dialog h3{font-size:19px;margin-bottom:10px}
+dialog ul{list-style:none;margin:0 0 14px;padding:0}
+dialog li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+dialog li span{flex:1;min-width:0}
+dialog small{display:block;color:var(--muted)}
+dialog .row{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:4px 0;text-align:left}
+dialog>div>img{display:block;width:100%;height:auto}
+dialog>div>svg{width:100%;height:auto;display:block;border-radius:10px}
+dialog dl,#detail dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:14px 0}
+dialog dt,#detail dt{color:var(--muted)}
+dialog dd,#detail dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin:12px 0}
+#shop,#detail{padding:14px 10px;margin-top:10px;display:grid;gap:16px;background:linear-gradient(var(--sky),transparent 70%);border-radius:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0}
+.back{justify-self:start;font-weight:700;text-decoration:none}
+.pill{display:inline-block;background:var(--red-soft);color:var(--red-ink);border-radius:99px;padding:3px 14px;font-size:12px;font-weight:700}
+#shop h1{font-size:clamp(24px,5vw,34px);margin:10px 0 6px;text-transform:uppercase}
+#shop p,#detail p{margin:0}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.dside{display:grid;gap:14px;align-content:center;align-self:center;text-align:center}
+.boxes{text-align:left}
+.owner{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:12px;text-align:center}
+.owner>b,.owner .msg{flex-basis:100%}
+.owner label{cursor:pointer;position:relative}
+.owner label:focus-within{outline:3px solid var(--gold)}
+.owner .msg{background:var(--surface);color:var(--fg);border-radius:6px;font-weight:700}
+#newcode,#newprice{font:500 14px var(--body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;width:200px;max-width:100%}
+#list{scroll-margin-top:80px}
+.pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:18px}
+.pager .btn{min-width:40px}
+.pager [aria-current]{background:var(--red);border-color:var(--red);color:#fff}
+#acct{display:grid!important;place-items:center;padding:6px 9px}
+.vh{position:absolute;width:1px;height:1px;opacity:0}
+.dgrid .shots img{aspect-ratio:auto;height:auto}
+.gallery{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:12px auto 0;max-width:820px}
+.thumb{padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:none;transition:transform .2s}
+.thumb svg,.thumb img{display:block;width:100%;height:auto}
+.gitem{display:grid;gap:6px;justify-items:center;min-width:0}
+.gitem .thumb{width:100%}
+.code{justify-self:center;background:var(--red);color:#fff;border:0;border-radius:99px;padding:8px 22px;font-weight:700}
+.dside .price{font-size:clamp(28px,5vw,40px);padding:14px 4px}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.boxes div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.boxes small{display:block;color:var(--muted);font-weight:700;font-size:11px}
+.boxes b{text-transform:uppercase}
+.bigzalo{display:block;text-align:center;text-decoration:none;color:#fff;font-weight:700;border-radius:10px;padding:14px;background:linear-gradient(#1fb85a,#0d8a40);animation:glow 2.4s ease-in-out infinite}
+.filter{display:grid;gap:12px}
+.filter label{display:grid;gap:5px;font-weight:700;font-size:13px}
+.filter select,.filter input{font:500 14px var(--body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+.filter div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.filter .btn{padding:10px;font-weight:700}
+.filter .red{background:var(--red);border-color:var(--red);color:#fff}
+.filter .ghost{color:var(--red-ink)}
+.accs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.acc{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;text-align:center;min-width:0;transition:transform .2s,box-shadow .2s}
+.acc:hover{transform:translateY(-5px);box-shadow:0 8px 22px #d9252555}
+.shots{position:relative;display:grid;gap:3px}
+.shots svg,.shots img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.shots em{position:absolute;top:6px;left:6px;background:var(--red);color:#fff;border-radius:99px;padding:3px 12px;font-size:12.5px;font-weight:700;font-style:normal}
+.tag{background:var(--tag-bg);color:var(--tag-ink);border-radius:8px;padding:7px 6px;font-size:12px;font-weight:700;line-height:1.4}
+.price{background:var(--price-bg);color:var(--red-ink);border:1px solid var(--red-soft);border-radius:8px;padding:12px 4px;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:auto}
+.acc a.view,.acc a.zalo{display:block;text-decoration:none;border:0;border-radius:8px;padding:11px 4px;font-weight:700;color:#fff;background:linear-gradient(#e83a3a,#c41d1d)}
+.acc a.zalo{background:linear-gradient(#1fb85a,#0d8a40)}
+.flakes{position:fixed;overflow:hidden;z-index:5;color:var(--flake)}
+.flakes i{color:var(--flake);opacity:.7}
+@media (max-width:760px){
+  .accs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .dgrid{grid-template-columns:minmax(0,1fr)}
+  nav.top{display:none}
+  .bar{gap:8px}.logo{font-size:15px}.bar .btn{padding:6px 9px;font-size:13px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .pay{grid-template-columns:1fr}
+  .card h3{font-size:13.5px}
+  .bar .btn:not(.primary):not(#theme){display:none}
+  .bottom{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset:auto 0 0;z-index:11;background:var(--surface);border-top:1px solid var(--line);padding:4px max(4px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))}
+  .bottom button,.bottom a{background:none;border:0;font-size:11.5px;padding:9px 0;text-align:center;text-decoration:none}
+  footer{padding-bottom:60px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.snow{display:none}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap bar">
+  <a class="logo" href="#home"><i><img src="images/logo.webp" alt=""></i><span>THUÊ ACC 99 NĂM GIÁ RẺ</span></a>
+  <nav class="top"><a href="#home">Trang chủ</a><a href="#games">Showroom</a><a href="#contact">Hỗ trợ</a></nav>
+  <button class="btn" id="theme" aria-label="Đổi giao diện sáng tối">Sáng/Tối</button>
+  <button class="btn" id="acct" data-info="login" aria-label="Tài khoản"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button>
+</div></header>
+
+<main class="wrap" id="home">
+  <div id="homeview">
+  <a class="poster" href="#games"><img width="796" height="547" alt="Poster THUÊ ACC 99 NĂM GIÁ RẺ, bấm để xem acc" src="images/poster.jpg"><span class="snow" aria-hidden="true"></span><span class="title"><span>THUÊ ACC 99 NĂM</span><b>GIÁ RẺ</b></span></a>
+  <div class="ask" id="games">
+    <h2>Bạn muốn thuê acc tầm giá nào?</h2>
+    <input id="q" type="search" placeholder="Tìm theo mã acc hoặc giá" aria-label="Tìm acc">
+  </div>
+  <p style="margin:18px 0 0;text-align:center;font:700 clamp(20px,5vw,32px)/1.35 var(--display);color:var(--red-ink);padding-bottom:8px;border-bottom:3px solid var(--red-ink)">FREE FIRE</p>
+  <div id="list"></div>
+  <nav class="pager" id="pager" aria-label="Chọn trang"></nav>
+  <p class="empty" id="empty" hidden>Không có acc nào khớp. Thử gõ mã acc, ví dụ "10001".</p>
+  </div>
+  <div id="detail" hidden>
+    <span class="snow flakes" aria-hidden="true"></span>
+    <a class="back" id="dback" href="#games">← Quay lại danh sách</a>
+    <div class="panel dgrid">
+      <div class="shots" id="dshots"></div>
+      <div class="dside">
+        <button class="code" id="dcode" type="button"></button>
+        <div class="price" id="dprice"></div>
+        <div class="boxes"><div><small>MÃ TÀI KHOẢN</small><b id="did"></b></div><div><small>DANH MỤC</small><b id="dcat"></b></div></div>
+        <div class="tag">★ LH ZALO ĐỂ THUÊ 99 NĂM</div>
+        <a class="bigzalo" href="https://zalo.me/0927491269" target="_blank" rel="noopener">Liên hệ Zalo</a>
+      </div>
+    </div>
+    <div class="panel"><h3>Hình ảnh sản phẩm</h3><div class="gallery" id="dgallery"></div></div>
+  </div>
+  <p style="margin:28px 0 0;padding:18px 16px;background:var(--surface);border:1px solid var(--tag-ink);border-radius:10px;font-weight:700">Lưu ý: bạn không thể thuê acc Free Fire bằng tiền trên shop. Acc Free Fire chỉ có thể mua qua Zalo. Nếu bạn dùng card hoặc đã nạp tiền vào shop, vui lòng <a href="https://zalo.me/0927491269" target="_blank" rel="noopener">liên hệ admin</a> để được hỗ trợ.</p>
+</main>
+
+<footer id="contact"><span class="snow" aria-hidden="true"></span><div class="wrap">
+  <div class="fname">THUÊ ACC <em>99</em> NĂM<small>GIÁ RẺ</small></div>
+  <h2>LIÊN HỆ HỖ TRỢ</h2>
+  <a class="fphone" href="https://zalo.me/0927491269" target="_blank" rel="noopener">✆ 0798466502</a>
+</div></footer>
+
+<div class="bottom">
+  <a href="#home">Trang chủ</a><button data-info="support">Hỗ trợ</button><button data-info="deposit">Nạp tiền</button><button data-info="history">Lịch sử</button><button data-info="login">Tài khoản</button>
+</div>
+
+<dialog id="notice" aria-labelledby="ntitle">
+  <button type="button" class="nx" aria-label="Đóng thông báo">✕</button>
+  <div class="nhead" id="ntitle">🔔 Thông Báo Mới 🔔</div>
+  <b class="nbig">SHOWROOM SHOW ACC</b>
+  <p>ZALO HỖ TRỢ MỌI VẤN ĐỀ<br>ZALO FF: <a href="https://zalo.me/0927491269" target="_blank" rel="noopener">0927491269</a></p>
+  <a class="ncta" href="https://zalo.me/0927491269" target="_blank" rel="noopener">THUÊ ACC FF VUI LÒNG NHẮN ZALO</a>
+  <button type="button" class="nok" autofocus>OK</button>
+</dialog>
+<dialog id="dlg"><h3 id="dt"></h3><div id="db"></div><button class="btn primary" id="close">Đóng</button></dialog>
+
+<script src="acc.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const ZALO='https://zalo.me/0927491269',PER=12;
+// tuyết rơi trên poster
+document.querySelectorAll('.snow').forEach(el=>el.innerHTML=Array.from({length:24},(_,i)=>`<i style="left:${(i*41)%100}%;font-size:${9+i%4*4}px;animation-duration:${4+i%5}s;animation-delay:-${(i*.7)%6}s">❄</i>`).join(''));
+const info={
+ login:['Tài khoản','Shop chưa mở đăng nhập thành viên. Bạn xem acc không cần tài khoản, muốn thuê thì nhắn Zalo cho shop. <a class="bigzalo" style="margin-top:14px" href="https://zalo.me/0927491269" target="_blank" rel="noopener">Liên hệ Zalo</a>'],
+ deposit:['Nạp tiền','Trang web không nhận tiền hay mã thẻ. Cần hỗ trợ thì nhắn Zalo cho shop.'],
+ history:['Lịch sử thuê','Trang web chưa có chức năng lưu lịch sử thuê.'],
+ support:['Hỗ trợ','Nhắn Zalo cho shop: <a href="https://zalo.me/0927491269" target="_blank" rel="noopener">0927 491 269</a>']
+};
+const dlg=$('#dlg');
+function open(t,html){$('#dt').textContent=t;$('#db').innerHTML=html;if(!dlg.open)dlg.showModal();}
+const data=(window.SHOP_ACC||[]).map((a,i)=>({key:String(a.id),no:String(a.ma||a.id),code:'MS '+(a.ma||a.id),price:Number(a.gia)||0,anh:a.anh||[],them:a.them||[],hue:(i%12)*31}));
+let page=1;
+const money=v=>v.toLocaleString('vi-VN')+' đ';
+const group=v=>v<2e6?'Acc dưới 2 triệu':v<7e6?'Acc 2 – 7 triệu':v<15e6?'Acc 7 – 15 triệu':'Acc siêu phẩm';
+const label=t=>`<text x="80" y="84" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">${t}</text>`;
+const body=x=>`<svg viewBox="0 0 160 90" role="img" aria-label="Chưa có ảnh"><rect width="160" height="90" fill="#171a2e"/>${[48,80,112].map((c,i)=>`<g fill="hsl(${(x.hue+i*55)%360} 70% 58%)"><circle cx="${c}" cy="22" r="8"/><path d="M${c-13} 56L${c-9} 33H${c+9}L${c+13} 56H${c+6}L${c+5} 74H${c-5}L${c-6} 56Z"/></g>`).join('')}${label('CHƯA CÓ ẢNH')}</svg>`;
+const pic=(src,alt)=>`<img src="${src}" alt="${alt}" loading="lazy">`;
+const shots=x=>x.anh.length?x.anh.slice(0,2).map((u,i)=>pic(u,(i?'Kho đồ ':'Nhân vật ')+x.code)).join(''):body(x);
+const card=x=>`<article class="acc"><div class="shots">${shots(x)}<em>${x.code}</em></div><div class="tag">✔ LH ZALO ĐỂ THUÊ 99 NĂM</div><div class="price">${money(x.price)}</div><a class="view" href="#acc-${x.key}">Xem chi tiết</a><a class="zalo" href="${ZALO}" target="_blank" rel="noopener">Zalo</a></article>`;
+// trang chính: mỗi trang tối đa 12 acc, tìm kiếm trên mọi trang
+function renderList(){
+  const q=$('#q').value.trim().toLowerCase();
+  const found=data.filter(x=>(x.code+' '+money(x.price)).toLowerCase().includes(q));
+  const total=Math.max(1,Math.ceil(found.length/PER)); page=Math.min(Math.max(page,1),total);
+  $('#list').innerHTML=`<div class="accs" style="margin-top:18px">${found.slice((page-1)*PER,page*PER).map(card).join('')}</div>`;
+  const btn=(to,label,extra='')=>`<button type="button" class="btn" data-page="${to}" ${extra}>${label}</button>`;
+  $('#pager').innerHTML=total<2?'':btn(Math.max(1,page-1),'‹ Trước')+Array.from({length:total},(_,i)=>btn(i+1,i+1,i+1===page?'aria-current="page"':'')).join('')+btn(Math.min(total,page+1),'Sau ›');
+  $('#empty').hidden=found.length>0;
+}
+function showPics(x){
+  $('#dcode').dataset.no=x.no; $('#dcode').textContent='⧉ Mã số: '+x.no; $('#did').textContent='#'+x.no;
+  $('#dprice').textContent=money(x.price); $('#dcat').textContent=group(x.price);
+  $('#dshots').innerHTML=shots(x);
+  const items=x.anh.length?[...x.anh,...x.them].map((u,i)=>pic(u,`Ảnh ${i+1} của ${x.code}`)):[body(x),...x.them.map(u=>pic(u,'Ảnh của '+x.code))];
+  $('#dgallery').innerHTML=items.map(h=>`<div class="gitem"><div class="thumb">${h}</div></div>`).join('');
+}
+function route(){
+  const d=location.hash.match(/^#acc-([\w-]+)$/),x=d&&data.find(a=>a.key===d[1]);
+  $('#homeview').hidden=!!x; $('#detail').hidden=!x; if(dlg.open)dlg.close();
+  if(x){showPics(x); scrollTo({top:0,behavior:'instant'});}
+  else if(location.hash.length>1){document.getElementById(location.hash.slice(1))?.scrollIntoView();}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  if(b.id==='close')return dlg.close();
+  if(b.id==='theme'){const r=document.documentElement,d=r.dataset.theme==='dark';r.dataset.theme=d?'light':'dark';return;}
+  if(b.dataset.info){const [t,m]=info[b.dataset.info];open(t,`<p>${m}</p>`);}
+  if(b.dataset.page){page=+b.dataset.page;renderList();$('#list').scrollIntoView();return;}
+  if(b.id==='dcode'){
+    const no=b.dataset.no, fail=()=>open('Mã số',`<p>${no}</p>`);
+    navigator.clipboard?navigator.clipboard.writeText(no).then(()=>b.textContent='Đã chép: '+no,fail):fail();
+  }
+});
+addEventListener('hashchange',route);
+renderList();
+route();
+$('#q').addEventListener('input',()=>{page=1;renderList()});
+// Thông báo khi vào shop và khi bấm "Trang chủ" (hoặc tên shop)
+const notice=$('#notice');
+const showNotice=()=>{if(dlg.open)dlg.close(); if(!notice.open)notice.showModal();};
+notice.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>notice.close()));
+document.addEventListener('click',e=>{if(e.target.closest('a[href="#home"]'))showNotice();});
+showNotice();
+</script>
+</body>
+</html>
