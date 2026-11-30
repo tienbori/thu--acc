@@ -123,6 +123,9 @@ dialog dd,#detail dd{margin:0;font-weight:700;text-align:right;font-variant-nume
 #list{scroll-margin-top:80px}
 .pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:18px}
 .pager .btn{min-width:40px}
+.tabs{display:flex;justify-content:center;gap:10px;margin-top:18px;padding-bottom:12px;border-bottom:3px solid var(--red-ink)}
+.tabs button{flex:1;min-width:0;max-width:260px;padding:10px 6px;border:2px solid var(--red-ink);border-radius:10px;background:var(--surface);color:var(--red-ink);font:700 clamp(17px,4.5vw,28px)/1.35 var(--display);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--red-ink);color:var(--surface)}
 .pager [aria-current]{background:var(--red);border-color:var(--red);color:#fff}
 #acct{display:grid!important;place-items:center;padding:6px 9px}
 .vh{position:absolute;width:1px;height:1px;opacity:0}
@@ -190,7 +193,7 @@ dialog dd,#detail dd{margin:0;font-weight:700;text-align:right;font-variant-nume
     <h2>Bạn muốn thuê acc tầm giá nào?</h2>
     <input id="q" type="search" placeholder="Tìm theo mã acc hoặc giá" aria-label="Tìm acc">
   </div>
-  <p style="margin:18px 0 0;text-align:center;font:700 clamp(20px,5vw,32px)/1.35 var(--display);color:var(--red-ink);padding-bottom:8px;border-bottom:3px solid var(--red-ink)">FREE FIRE</p>
+  <div class="tabs" role="group" aria-label="Chọn game"><button type="button" data-game="ff" aria-pressed="true">FREE FIRE</button><button type="button" data-game="bf" aria-pressed="false">BLOX FRUITS</button></div>
   <div id="list"></div>
   <nav class="pager" id="pager" aria-label="Chọn trang"></nav>
   <p class="empty" id="empty" hidden>Không có acc nào khớp. Thử gõ mã acc, ví dụ "10001".</p>
@@ -247,8 +250,8 @@ const info={
 };
 const dlg=$('#dlg');
 function open(t,html){$('#dt').textContent=t;$('#db').innerHTML=html;if(!dlg.open)dlg.showModal();}
-const data=(window.SHOP_ACC||[]).map((a,i)=>({key:String(a.id),no:String(a.ma||a.id),code:'MS '+(a.ma||a.id),price:Number(a.gia)||0,anh:a.anh||[],them:a.them||[],hue:(i%12)*31}));
-let page=1;
+const data=(window.SHOP_ACC||[]).map((a,i)=>({key:String(a.id),no:String(a.ma||a.id),code:'MS '+(a.ma||a.id),price:Number(a.gia)||0,game:a.game==='blox'?'bf':'ff',anh:a.anh||[],them:a.them||[],hue:(i%12)*31}));
+let page=1,game='ff';
 const money=v=>v.toLocaleString('vi-VN')+' đ';
 const group=v=>v<2e6?'Acc dưới 2 triệu':v<7e6?'Acc 2 – 7 triệu':v<15e6?'Acc 7 – 15 triệu':'Acc siêu phẩm';
 const label=t=>`<text x="80" y="84" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">${t}</text>`;
@@ -259,12 +262,14 @@ const card=x=>`<article class="acc"><div class="shots">${shots(x)}<em>${x.code}<
 // trang chính: mỗi trang tối đa 12 acc, tìm kiếm trên mọi trang
 function renderList(){
   const q=$('#q').value.trim().toLowerCase();
-  const found=data.filter(x=>(x.code+' '+money(x.price)).toLowerCase().includes(q));
+  const mine=data.filter(x=>x.game===game);
+  const found=mine.filter(x=>(x.code+' '+money(x.price)).toLowerCase().includes(q));
   const total=Math.max(1,Math.ceil(found.length/PER)); page=Math.min(Math.max(page,1),total);
   $('#list').innerHTML=`<div class="accs" style="margin-top:18px">${found.slice((page-1)*PER,page*PER).map(card).join('')}</div>`;
   const btn=(to,label,extra='')=>`<button type="button" class="btn" data-page="${to}" ${extra}>${label}</button>`;
   $('#pager').innerHTML=total<2?'':btn(Math.max(1,page-1),'‹ Trước')+Array.from({length:total},(_,i)=>btn(i+1,i+1,i+1===page?'aria-current="page"':'')).join('')+btn(Math.min(total,page+1),'Sau ›');
   $('#empty').hidden=found.length>0;
+  $('#empty').textContent=mine.length?'Không có acc nào khớp. Thử gõ mã acc, ví dụ "10001".':'Chưa có acc '+(game==='bf'?'Blox Fruits':'Free Fire')+'. Nhắn Zalo để hỏi shop nhé.';
 }
 function showPics(x){
   $('#dcode').dataset.no=x.no; $('#dcode').textContent='⧉ Mã số: '+x.no; $('#did').textContent='#'+x.no;
@@ -284,6 +289,7 @@ document.addEventListener('click',e=>{
   if(b.id==='close')return dlg.close();
   if(b.id==='theme'){const r=document.documentElement,d=r.dataset.theme==='dark';r.dataset.theme=d?'light':'dark';return;}
   if(b.dataset.info){const [t,m]=info[b.dataset.info];open(t,`<p>${m}</p>`);}
+  if(b.dataset.game){game=b.dataset.game;page=1;$('#q').value='';document.querySelectorAll('.tabs button').forEach(t=>t.setAttribute('aria-pressed',t===b));renderList();return;}
   if(b.dataset.page){page=+b.dataset.page;renderList();$('#list').scrollIntoView();return;}
   if(b.id==='dcode'){
     const no=b.dataset.no, fail=()=>open('Mã số',`<p>${no}</p>`);

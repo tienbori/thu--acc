@@ -2,6 +2,7 @@
 // id: số riêng của mỗi acc (không trùng) | ma: mã hiện trên web | gia: giá (chỉ viết số)
 // anh: 2 ảnh phía trên | them: ảnh thêm ở "Hình ảnh sản phẩm"
 // Mỗi trang 12 acc, số trang tự tăng khi thêm acc.
+// Acc Blox Fruits: thêm "game": "blox" vào dòng của acc đó (không ghi thì là Free Fire).
 window.SHOP_ACC = [
   {"id": "10001", "ma": "10001", "gia": 15000000, "anh": ["images/10001-1.webp", "images/10001-2.webp"], "them": ["images/10001-t01.webp", "images/10001-t02.webp", "images/10001-t03.webp", "images/10001-t04.webp", "images/10001-t05.webp", "images/10001-t06.webp", "images/10001-t07.webp", "images/10001-t08.webp", "images/10001-t09.webp"]},
   {"id": "10002", "ma": "10002", "gia": 10000000, "anh": ["images/10002-1.webp", "images/10002-2.webp"], "them": ["images/10002-t01.webp", "images/10002-t02.webp", "images/10002-t03.webp", "images/10002-t04.webp", "images/10002-t05.webp", "images/10002-t06.webp", "images/10002-t07.webp", "images/10002-t08.webp", "images/10002-t09.webp", "images/10002-t10.webp", "images/10002-t11.webp", "images/10002-t12.webp"]},
